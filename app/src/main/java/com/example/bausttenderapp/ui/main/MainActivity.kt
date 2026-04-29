@@ -16,6 +16,7 @@ class MainActivity : AppCompatActivity() {
         btnGetStarted.setOnClickListener {
             val intent = Intent(this, LoginActivity::class.java)
             startActivity(intent)
+            //This code will be  very powerfull
         }
     }
 }
