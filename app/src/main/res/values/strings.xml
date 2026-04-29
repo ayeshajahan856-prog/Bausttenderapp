@@ -1,0 +1,44 @@
+<resources>
+    <string name="app_name">baustTenderApp</string>
+
+    <!-- Auth -->
+    <string name="welcome_back">Welcome Back</string>
+    <string name="sign_in_subtitle">Sign in to your account</string>
+    <string name="email_address">Email Address</string>
+    <string name="password">Password</string>
+    <string name="login_btn">Login →</string>
+    <string name="no_account">Don\'t have an account? </string>
+    <string name="create_account">Create Account</string>
+    <string name="hint_email">user@baust.ac.bd</string>
+    <string name="hint_password">••••••••</string>
+    <string name="label_trade_license">Trade License Number</string>
+    <string name="hint_trade_license">Enter Trade License</string>
+    <string name="label_university_id">University ID</string>
+    <string name="hint_university_id">Enter Student/Staff ID</string>
+
+    <!-- Role Selection -->
+    <string name="select_role_title">Select Your Role</string>
+    <string name="select_role_subtitle">Choose how you want to use the app</string>
+    <string name="role_requester">Requester</string>
+    <string name="role_admin">Administrator</string>
+    <string name="role_supplier">Supplier</string>
+    <string name="continue_btn">Continue</string>
+
+    <!-- University Selection -->
+    <string name="select_uni_title">Select University</string>
+    <string name="select_uni_subtitle">Choose your university to proceed</string>
+    <string name="btn_next">Next</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_requests">Requests</string>
+    <string name="nav_inventory">Inventory</string>
+
+    <!-- Common -->
+    <string name="back">Back</string>
+
+    <!-- Pending Approval -->
+    <string name="approval_pending_title">Approval Pending</string>
+    <string name="approval_pending_desc">Your account is currently under review by the administrator. Please wait for approval before accessing the dashboard.</string>
+    <string name="back_to_login">Back to Login</string>
+</resources>

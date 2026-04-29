@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "516954063171",
+    "project_id": "bausttenderapp",
+    "storage_bucket": "bausttenderapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:516954063171:android:fca450e1f6de52ff592ff6",
+        "android_client_info": {
+          "package_name": "com.example.bausttenderapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDimAhb_9ZDLAO2j0Y9s9kwCFXPD9wQk1w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:516954063171:android:6c3226b93258c1a8592ff6",
+        "android_client_info": {
+          "package_name": "com.example.bausttenderapp2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDimAhb_9ZDLAO2j0Y9s9kwCFXPD9wQk1w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
