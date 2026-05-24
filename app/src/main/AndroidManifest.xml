@@ -15,19 +15,30 @@
         <!-- Auth -->
         <activity android:name=".ui.auth.LoginActivity" android:exported="false" />
         <activity android:name=".ui.auth.RegisterActivity" android:exported="false" />
-        <activity android:name=".ui.auth.PendingApprovalActivity" android:exported="false" />
 
         <!-- Admin -->
         <activity android:name=".ui.admin.AdminDashboardActivity" android:exported="false" />
         <activity android:name=".ui.admin.ApproveRequestActivity" android:exported="false" />
+        <activity android:name=".ui.admin.FraudDetectionActivity" android:exported="false" />
+        <activity android:name=".ui.admin.BidAnalysisActivity" android:exported="false" />
+        <activity android:name=".ui.admin.PublishTenderActivity" android:exported="false" />
+        <activity android:name=".ui.admin.SelectSupplierActivity" android:exported="false" />
 
         <!-- Supplier -->
         <activity android:name=".ui.supplier.SupplierDashboardActivity" android:exported="false" />
         <activity android:name=".ui.supplier.SubmitBidActivity" android:exported="false" />
+        <activity android:name=".ui.supplier.MyBidsActivity" android:exported="false" />
 
         <!-- Requester -->
         <activity android:name=".ui.requester.RequesterDashboardActivity" android:exported="false" />
         <activity android:name=".ui.requester.SubmitRequestActivity" android:exported="false" />
+        <activity android:name=".ui.requester.MyRequestsActivity" android:exported="false" />
+        <activity android:name=".ui.requester.InventoryActivity" android:exported="false" />
+
+        <!-- Features -->
+        <activity android:name=".ui.features.NotificationActivity" android:exported="false" />
+        <activity android:name=".ui.features.MarketplaceActivity" android:exported="false" />
+        <activity android:name=".ui.features.ReturnRepairActivity" android:exported="false" />
 
         <!-- Main -->
         <activity

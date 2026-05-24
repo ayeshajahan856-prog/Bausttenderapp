@@ -4,33 +4,33 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F1F5F9">
+    android:background="#F4F7FB">
 
+    <!-- Header Section -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="60dp"
+        android:layout_height="wrap_content"
         android:background="#FFFFFF"
+        android:elevation="4dp"
         android:gravity="center_vertical"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
+        android:padding="20dp"
         android:orientation="horizontal">
 
         <TextView
             android:id="@+id/btnBack"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
             android:text="←"
-            android:textSize="20sp"
+            android:textSize="24sp"
             android:gravity="center"
             android:textColor="#0F172A"
-            android:background="@drawable/card_bg"
-            android:layout_marginEnd="12dp"/>
+            android:layout_marginEnd="16dp"/>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="My Inventory"
-            android:textSize="18sp"
+            android:textSize="22sp"
             android:textStyle="bold"
             android:textColor="#0F172A"/>
 
@@ -39,6 +39,7 @@
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:clipToPadding="false"
         android:padding="16dp">
 
         <LinearLayout
@@ -46,281 +47,311 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Item 1 -->
-            <LinearLayout
+            <!-- Laptop Item -->
+            <androidx.cardview.widget.CardView
+                xmlns:app="http://schemas.android.com/apk/res-auto"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/card_bg"
-                android:orientation="vertical"
-                android:padding="14dp"
-                android:layout_marginBottom="10dp">
+                app:cardCornerRadius="24dp"
+                app:cardElevation="6dp"
+                android:layout_marginBottom="16dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="44dp"
-                        android:layout_height="44dp"
-                        android:text="💻"
-                        android:textSize="24sp"
-                        android:gravity="center"
-                        android:background="@drawable/icon_bg_blue"
-                        android:layout_marginEnd="12dp"/>
+                    android:orientation="vertical"
+                    android:padding="20dp">
 
                     <LinearLayout
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
-                        <TextView
-                            android:layout_width="wrap_content"
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            app:cardBackgroundColor="#EFF6FF"
+                            app:cardCornerRadius="16dp"
+                            app:cardElevation="0dp">
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:text="💻"
+                                android:textSize="28sp"
+                                android:gravity="center"/>
+                        </androidx.cardview.widget.CardView>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:text="Laptop Dell XPS"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
-                            android:textColor="#0F172A"/>
+                            android:layout_weight="1"
+                            android:layout_marginStart="16dp"
+                            android:orientation="vertical">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Serial: DL-2024-001"
-                            android:textSize="11sp"
-                            android:textColor="#64748B"/>
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Laptop Dell XPS"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:textColor="#0F172A"/>
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="✅ Working"
-                            android:textSize="11sp"
-                            android:textColor="#166534"
-                            android:background="#DCFCE7"
-                            android:paddingStart="8dp"
-                            android:paddingEnd="8dp"
-                            android:paddingTop="2dp"
-                            android:paddingBottom="2dp"
-                            android:layout_marginTop="4dp"/>
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Serial: DL-2024-001"
+                                android:textSize="13sp"
+                                android:textColor="#64748B"/>
 
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="✅ Working"
+                                android:textSize="12sp"
+                                android:textColor="#166534"
+                                android:background="#DCFCE7"
+                                android:paddingHorizontal="10dp"
+                                android:paddingVertical="4dp"
+                                android:layout_marginTop="6dp"/>
+                        </LinearLayout>
                     </LinearLayout>
 
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btnRepair1"
+                            android:layout_width="0dp"
+                            android:layout_height="52dp"
+                            android:layout_weight="1"
+                            android:text="🔧 Repair"
+                            android:textAllCaps="false"
+                            android:textSize="14sp"
+                            android:backgroundTint="#F1F5F9"
+                            android:textColor="#475569"
+                            android:layout_marginEnd="10dp"/>
+
+                        <Button
+                            android:id="@+id/btnReturn1"
+                            android:layout_width="0dp"
+                            android:layout_height="52dp"
+                            android:layout_weight="1"
+                            android:text="🔄 Return"
+                            android:textAllCaps="false"
+                            android:textSize="14sp"
+                            android:backgroundTint="#2563EB"
+                            android:textColor="#FFFFFF"/>
+                    </LinearLayout>
                 </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginTop="10dp">
-
-                    <Button
-                        android:id="@+id/btnRepair1"
-                        android:layout_width="0dp"
-                        android:layout_height="36dp"
-                        android:layout_weight="1"
-                        android:text="🔧 Repair"
-                        android:textSize="12sp"
-                        android:backgroundTint="#F1F5F9"
-                        android:textColor="#475569"
-                        android:layout_marginEnd="8dp"/>
-
-                    <Button
-                        android:id="@+id/btnReturn1"
-                        android:layout_width="0dp"
-                        android:layout_height="36dp"
-                        android:layout_weight="1"
-                        android:text="🔁 Return"
-                        android:textSize="12sp"
-                        android:backgroundTint="#2563EB"
-                        android:textColor="#FFFFFF"/>
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <!-- Item 2 -->
-            <LinearLayout
+            <!-- Projector Item -->
+            <androidx.cardview.widget.CardView
+                xmlns:app="http://schemas.android.com/apk/res-auto"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/card_bg"
-                android:orientation="vertical"
-                android:padding="14dp"
-                android:layout_marginBottom="10dp">
+                app:cardCornerRadius="24dp"
+                app:cardElevation="6dp"
+                android:layout_marginBottom="16dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="44dp"
-                        android:layout_height="44dp"
-                        android:text="📽️"
-                        android:textSize="24sp"
-                        android:gravity="center"
-                        android:background="@drawable/icon_bg_purple"
-                        android:layout_marginEnd="12dp"/>
+                    android:orientation="vertical"
+                    android:padding="20dp">
 
                     <LinearLayout
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
-                        <TextView
-                            android:layout_width="wrap_content"
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            app:cardBackgroundColor="#F5F3FF"
+                            app:cardCornerRadius="16dp"
+                            app:cardElevation="0dp">
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:text="📽️"
+                                android:textSize="28sp"
+                                android:gravity="center"/>
+                        </androidx.cardview.widget.CardView>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:text="Projector Epson"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
-                            android:textColor="#0F172A"/>
+                            android:layout_weight="1"
+                            android:layout_marginStart="16dp"
+                            android:orientation="vertical">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Serial: EP-2023-042"
-                            android:textSize="11sp"
-                            android:textColor="#64748B"/>
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Projector Epson"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:textColor="#0F172A"/>
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="⚠️ Faulty"
-                            android:textSize="11sp"
-                            android:textColor="#92400E"
-                            android:background="#FEF3C7"
-                            android:paddingStart="8dp"
-                            android:paddingEnd="8dp"
-                            android:paddingTop="2dp"
-                            android:paddingBottom="2dp"
-                            android:layout_marginTop="4dp"/>
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Serial: EP-2023-042"
+                                android:textSize="13sp"
+                                android:textColor="#64748B"/>
 
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="⚠️ Faulty"
+                                android:textSize="12sp"
+                                android:textColor="#92400E"
+                                android:background="#FEF3C7"
+                                android:paddingHorizontal="10dp"
+                                android:paddingVertical="4dp"
+                                android:layout_marginTop="6dp"/>
+                        </LinearLayout>
                     </LinearLayout>
 
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btnRepair2"
+                            android:layout_width="0dp"
+                            android:layout_height="52dp"
+                            android:layout_weight="1"
+                            android:text="🔧 Repair"
+                            android:textAllCaps="false"
+                            android:textSize="14sp"
+                            android:backgroundTint="#2563EB"
+                            android:textColor="#FFFFFF"
+                            android:layout_marginEnd="10dp"/>
+
+                        <Button
+                            android:id="@+id/btnReturn2"
+                            android:layout_width="0dp"
+                            android:layout_height="52dp"
+                            android:layout_weight="1"
+                            android:text="🔄 Return"
+                            android:textAllCaps="false"
+                            android:textSize="14sp"
+                            android:backgroundTint="#F1F5F9"
+                            android:textColor="#475569"/>
+                    </LinearLayout>
                 </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginTop="10dp">
-
-                    <Button
-                        android:id="@+id/btnRepair2"
-                        android:layout_width="0dp"
-                        android:layout_height="36dp"
-                        android:layout_weight="1"
-                        android:text="🔧 Repair"
-                        android:textSize="12sp"
-                        android:backgroundTint="#2563EB"
-                        android:textColor="#FFFFFF"
-                        android:layout_marginEnd="8dp"/>
-
-                    <Button
-                        android:id="@+id/btnReturn2"
-                        android:layout_width="0dp"
-                        android:layout_height="36dp"
-                        android:layout_weight="1"
-                        android:text="🔁 Return"
-                        android:textSize="12sp"
-                        android:backgroundTint="#F1F5F9"
-                        android:textColor="#475569"/>
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <!-- Item 3 -->
-            <LinearLayout
+            <!-- Printer Item -->
+            <androidx.cardview.widget.CardView
+                xmlns:app="http://schemas.android.com/apk/res-auto"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/card_bg"
-                android:orientation="vertical"
-                android:padding="14dp"
-                android:layout_marginBottom="10dp">
+                app:cardCornerRadius="24dp"
+                app:cardElevation="6dp"
+                android:layout_marginBottom="16dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="44dp"
-                        android:layout_height="44dp"
-                        android:text="🖨️"
-                        android:textSize="24sp"
-                        android:gravity="center"
-                        android:background="@drawable/icon_bg_green"
-                        android:layout_marginEnd="12dp"/>
+                    android:orientation="vertical"
+                    android:padding="20dp">
 
                     <LinearLayout
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
-                        <TextView
-                            android:layout_width="wrap_content"
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            app:cardBackgroundColor="#F0FDF4"
+                            app:cardCornerRadius="16dp"
+                            app:cardElevation="0dp">
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:text="🖨️"
+                                android:textSize="28sp"
+                                android:gravity="center"/>
+                        </androidx.cardview.widget.CardView>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:text="HP Printer"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
-                            android:textColor="#0F172A"/>
+                            android:layout_weight="1"
+                            android:layout_marginStart="16dp"
+                            android:orientation="vertical">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Serial: HP-2022-018"
-                            android:textSize="11sp"
-                            android:textColor="#64748B"/>
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="HP Printer"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:textColor="#0F172A"/>
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="✅ Working"
-                            android:textSize="11sp"
-                            android:textColor="#166534"
-                            android:background="#DCFCE7"
-                            android:paddingStart="8dp"
-                            android:paddingEnd="8dp"
-                            android:paddingTop="2dp"
-                            android:paddingBottom="2dp"
-                            android:layout_marginTop="4dp"/>
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Serial: HP-2022-018"
+                                android:textSize="13sp"
+                                android:textColor="#64748B"/>
 
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="✅ Working"
+                                android:textSize="12sp"
+                                android:textColor="#166534"
+                                android:background="#DCFCE7"
+                                android:paddingHorizontal="10dp"
+                                android:paddingVertical="4dp"
+                                android:layout_marginTop="6dp"/>
+                        </LinearLayout>
                     </LinearLayout>
 
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btnRepair3"
+                            android:layout_width="0dp"
+                            android:layout_height="52dp"
+                            android:layout_weight="1"
+                            android:text="🔧 Repair"
+                            android:textAllCaps="false"
+                            android:textSize="14sp"
+                            android:backgroundTint="#F1F5F9"
+                            android:textColor="#475569"
+                            android:layout_marginEnd="10dp"/>
+
+                        <Button
+                            android:id="@+id/btnReturn3"
+                            android:layout_width="0dp"
+                            android:layout_height="52dp"
+                            android:layout_weight="1"
+                            android:text="🔄 Return"
+                            android:textAllCaps="false"
+                            android:textSize="14sp"
+                            android:backgroundTint="#2563EB"
+                            android:textColor="#FFFFFF"/>
+                    </LinearLayout>
                 </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginTop="10dp">
-
-                    <Button
-                        android:id="@+id/btnRepair3"
-                        android:layout_width="0dp"
-                        android:layout_height="36dp"
-                        android:layout_weight="1"
-                        android:text="🔧 Repair"
-                        android:textSize="12sp"
-                        android:backgroundTint="#F1F5F9"
-                        android:textColor="#475569"
-                        android:layout_marginEnd="8dp"/>
-
-                    <Button
-                        android:id="@+id/btnReturn3"
-                        android:layout_width="0dp"
-                        android:layout_height="36dp"
-                        android:layout_weight="1"
-                        android:text="🔁 Return"
-                        android:textSize="12sp"
-                        android:backgroundTint="#2563EB"
-                        android:textColor="#FFFFFF"/>
-
-                </LinearLayout>
-
-            </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
         </LinearLayout>
     </ScrollView>

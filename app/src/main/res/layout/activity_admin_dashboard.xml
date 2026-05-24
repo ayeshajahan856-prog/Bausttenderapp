@@ -1,173 +1,341 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F1F5F9">
+    android:background="#F8FAFC">
 
     <!-- Top Bar -->
-    <LinearLayout
+    <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:background="#FFFFFF"
-        android:gravity="center_vertical"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:orientation="horizontal">
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        android:background="@color/white">
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
 
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Admin Panel"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                android:textColor="#0F172A"/>
+                android:id="@+id/btnBack"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:text="←"
+                android:textSize="24sp"
+                android:gravity="center"
+                android:textColor="#0F172A"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:layout_marginEnd="12dp"/>
 
-            <TextView
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="BAUST Central"
-                android:textSize="12sp"
-                android:textColor="#64748B"/>
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Admin Panel"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="#0F172A"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="BAUST Central"
+                    android:textSize="12sp"
+                    android:textColor="#64748B"/>
+            </LinearLayout>
         </LinearLayout>
 
-        <TextView
+        <FrameLayout
             android:id="@+id/btnNotification"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:text="🔔"
-            android:textSize="18sp"
-            android:gravity="center"
-            android:background="@drawable/icon_bg_blue"/>
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:background="@drawable/card_outline_bg"
+            android:backgroundTint="#EFF6FF">
 
-    </LinearLayout>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🔔"
+                android:textSize="24sp"
+                android:layout_gravity="center"/>
+
+            <View
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:background="@drawable/circle_bg"
+                android:backgroundTint="#EF4444"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="12dp"/>
+        </FrameLayout>
+    </RelativeLayout>
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:padding="16dp">
+        android:layout_height="match_parent">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="20dp">
 
-            <!-- Stat Cards -->
+            <!-- Stats -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginBottom="16dp">
+                android:weightSum="2"
+                android:layout_marginBottom="24dp">
 
-                <LinearLayout
+                <RelativeLayout
                     android:layout_width="0dp"
-                    android:layout_height="90dp"
+                    android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:background="@drawable/card_bg"
-                    android:padding="12dp"
+                    android:padding="20dp"
+                    android:background="@drawable/card_outline_bg"
                     android:layout_marginEnd="8dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="8" android:textSize="28sp" android:textStyle="bold" android:textColor="#0F172A"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pending" android:textSize="11sp" android:textColor="#64748B"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Needs Action" android:textSize="9sp" android:textColor="#92400E" android:background="#FEF3C7" android:paddingStart="6dp" android:paddingEnd="6dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:layout_marginTop="4dp"/>
-                </LinearLayout>
 
-                <LinearLayout
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="8"
+                            android:textSize="36sp"
+                            android:textStyle="bold"
+                            android:textColor="#0F172A"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Pending"
+                            android:textSize="13sp"
+                            android:textColor="#64748B"
+                            android:layout_marginBottom="12dp"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Needs Action"
+                            android:textSize="10sp"
+                            android:textStyle="bold"
+                            android:textColor="#92400E"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="4dp"
+                            android:background="@drawable/bg_status_pending"
+                            android:backgroundTint="#FEF3C7"/>
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_alignParentEnd="true"
+                        android:text="⏳"
+                        android:textSize="24sp"
+                        android:gravity="center"
+                        android:background="@drawable/circle_bg"
+                        android:backgroundTint="#FFFBEB"/>
+                </RelativeLayout>
+
+                <RelativeLayout
                     android:layout_width="0dp"
-                    android:layout_height="90dp"
+                    android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:padding="20dp"
+                    android:background="@drawable/card_outline_bg"
+                    android:layout_marginStart="8dp">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="4"
+                            android:textSize="36sp"
+                            android:textStyle="bold"
+                            android:textColor="#0F172A"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Tenders"
+                            android:textSize="13sp"
+                            android:textColor="#64748B"
+                            android:layout_marginBottom="12dp"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Active"
+                            android:textSize="10sp"
+                            android:textStyle="bold"
+                            android:textColor="#1E40AF"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="4dp"
+                            android:background="@drawable/bg_status_approved"
+                            android:backgroundTint="#DBEAFE"/>
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_alignParentEnd="true"
+                        android:text="📢"
+                        android:textSize="24sp"
+                        android:gravity="center"
+                        android:background="@drawable/circle_bg"
+                        android:backgroundTint="#EFF6FF"/>
+                </RelativeLayout>
+            </LinearLayout>
+
+            <!-- Actions Grid -->
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="3"
+                android:layout_marginBottom="24dp">
+
+                <!-- Approvals -->
+                <LinearLayout
+                    android:id="@+id/btnApprovals"
+                    android:layout_width="0dp"
+                    android:layout_height="100dp"
+                    android:layout_columnWeight="1"
                     android:orientation="vertical"
-                    android:background="@drawable/card_bg"
-                    android:padding="12dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="4" android:textSize="28sp" android:textStyle="bold" android:textColor="#0F172A"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tenders" android:textSize="11sp" android:textColor="#64748B"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Active" android:textSize="9sp" android:textColor="#1E40AF" android:background="#DBEAFE" android:paddingStart="6dp" android:paddingEnd="6dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:layout_marginTop="4dp"/>
+                    android:gravity="center"
+                    android:background="@drawable/card_outline_bg"
+                    android:layout_margin="6dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="✅" android:textSize="28sp" android:layout_marginBottom="4dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Approvals" android:textSize="12sp" android:textStyle="bold" android:textColor="#334155"/>
                 </LinearLayout>
 
-            </LinearLayout>
-
-            <!-- Actions Row 1 -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="8dp">
-
-                <LinearLayout android:id="@+id/btnApprovals" android:layout_width="0dp" android:layout_height="80dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:background="@drawable/card_bg" android:layout_marginEnd="8dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="✅" android:textSize="24sp"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Approvals" android:textSize="10sp" android:textColor="#334155" android:textStyle="bold" android:layout_marginTop="4dp"/>
+                <!-- Publish -->
+                <LinearLayout
+                    android:id="@+id/btnPublish"
+                    android:layout_width="0dp"
+                    android:layout_height="100dp"
+                    android:layout_columnWeight="1"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:background="@drawable/card_outline_bg"
+                    android:layout_margin="6dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📢" android:textSize="28sp" android:layout_marginBottom="4dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Publish" android:textSize="12sp" android:textStyle="bold" android:textColor="#334155"/>
                 </LinearLayout>
 
-                <LinearLayout android:id="@+id/btnPublish" android:layout_width="0dp" android:layout_height="80dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:background="@drawable/card_bg" android:layout_marginEnd="8dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📢" android:textSize="24sp"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Publish" android:textSize="10sp" android:textColor="#334155" android:textStyle="bold" android:layout_marginTop="4dp"/>
+                <!-- Fraud -->
+                <LinearLayout
+                    android:id="@+id/btnFraud"
+                    android:layout_width="0dp"
+                    android:layout_height="100dp"
+                    android:layout_columnWeight="1"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:background="@drawable/card_outline_bg"
+                    android:layout_margin="6dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⚠️" android:textSize="28sp" android:layout_marginBottom="4dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Fraud" android:textSize="12sp" android:textStyle="bold" android:textColor="#334155"/>
                 </LinearLayout>
 
-                <LinearLayout android:id="@+id/btnFraud" android:layout_width="0dp" android:layout_height="80dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:background="@drawable/card_bg">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⚠️" android:textSize="24sp"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Fraud" android:textSize="10sp" android:textColor="#334155" android:textStyle="bold" android:layout_marginTop="4dp"/>
+                <!-- Sell Items -->
+                <LinearLayout
+                    android:id="@+id/btnSellItems"
+                    android:layout_width="0dp"
+                    android:layout_height="100dp"
+                    android:layout_columnWeight="1"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:background="@drawable/card_outline_bg"
+                    android:layout_margin="6dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📦" android:textSize="28sp" android:layout_marginBottom="4dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sell Items" android:textSize="12sp" android:textStyle="bold" android:textColor="#334155"/>
                 </LinearLayout>
 
-            </LinearLayout>
-
-            <!-- Actions Row 2 -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="16dp">
-
-                <LinearLayout android:id="@+id/btnSellItems" android:layout_width="0dp" android:layout_height="80dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:background="@drawable/card_bg" android:layout_marginEnd="8dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📦" android:textSize="24sp"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sell Items" android:textSize="10sp" android:textColor="#334155" android:textStyle="bold" android:layout_marginTop="4dp"/>
+                <!-- Returns -->
+                <LinearLayout
+                    android:id="@+id/btnReturns"
+                    android:layout_width="0dp"
+                    android:layout_height="100dp"
+                    android:layout_columnWeight="1"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:background="@drawable/card_outline_bg"
+                    android:layout_margin="6dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🔄" android:textSize="28sp" android:layout_marginBottom="4dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Returns" android:textSize="12sp" android:textStyle="bold" android:textColor="#334155"/>
                 </LinearLayout>
 
-                <LinearLayout android:id="@+id/btnReturns" android:layout_width="0dp" android:layout_height="80dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:background="@drawable/card_bg" android:layout_marginEnd="8dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🔄" android:textSize="24sp"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Returns" android:textSize="10sp" android:textColor="#334155" android:textStyle="bold" android:layout_marginTop="4dp"/>
+                <!-- Suppliers -->
+                <LinearLayout
+                    android:id="@+id/btnSuppliers"
+                    android:layout_width="0dp"
+                    android:layout_height="100dp"
+                    android:layout_columnWeight="1"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:background="@drawable/card_outline_bg"
+                    android:layout_margin="6dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🏆" android:textSize="28sp" android:layout_marginBottom="4dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Suppliers" android:textSize="12sp" android:textStyle="bold" android:textColor="#334155"/>
                 </LinearLayout>
+            </GridLayout>
 
-                <LinearLayout android:id="@+id/btnSuppliers" android:layout_width="0dp" android:layout_height="80dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:background="@drawable/card_bg">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🏆" android:textSize="24sp"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Suppliers" android:textSize="10sp" android:textColor="#334155" android:textStyle="bold" android:layout_marginTop="4dp"/>
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <!-- Pending Requests -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Pending Requests"
-                android:textSize="14sp"
+                android:textSize="18sp"
                 android:textStyle="bold"
                 android:textColor="#0F172A"
-                android:layout_marginBottom="10dp"/>
+                android:layout_marginBottom="16dp"/>
 
+            <!-- Pending Item -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:background="@drawable/card_bg"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="16dp"
+                android:background="@drawable/card_outline_bg"
                 android:gravity="center_vertical"
-                android:paddingStart="12dp"
-                android:paddingEnd="12dp"
-                android:layout_marginBottom="8dp">
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Laptop x2 — CS Dept" android:textSize="13sp" android:textStyle="bold" android:textColor="#0F172A"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ayesha · Mar 15" android:textSize="10sp" android:textColor="#94A3B8"/>
+                android:layout_marginBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Laptop x2 — CS Dept" android:textSize="16sp" android:textStyle="bold" android:textColor="#0F172A"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ayesha · Mar 15" android:textSize="13sp" android:textColor="#94A3B8"/>
                 </LinearLayout>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Review" android:textSize="10sp" android:textColor="#92400E" android:background="#FEF3C7" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="3dp" android:paddingBottom="3dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Review"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="#92400E"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="8dp"
+                    android:background="@drawable/bg_status_pending"
+                    android:backgroundTint="#FEF3C7"/>
             </LinearLayout>
 
         </LinearLayout>
     </ScrollView>
-
 </LinearLayout>

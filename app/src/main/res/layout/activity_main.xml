@@ -1,49 +1,79 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:background="@color/primary"
-    android:padding="32dp">
+    android:background="@drawable/bg_splash">
 
-    <TextView
-        android:layout_width="100dp"
-        android:layout_height="100dp"
-        android:text="🏛️"
-        android:textSize="52sp"
-        android:gravity="center"
-        android:background="@drawable/circle_bg"
-        android:layout_marginBottom="24dp"/>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="BAUST Tender App"
-        android:textColor="@color/white"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        android:gravity="center"/>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Smart Procurement System"
-        android:textColor="#B3FFFFFF"
-        android:textSize="14sp"
-        android:layout_marginTop="8dp"
-        android:gravity="center"/>
-
-    <Button
-        android:id="@+id/btnGetStarted"
+    <!-- Decorative Circles (Approximate) -->
+    <View
         android:layout_width="200dp"
-        android:layout_height="50dp"
-        android:text="Get Started →"
-        android:textColor="@color/primary"
-        android:backgroundTint="@color/white"
-        android:textStyle="bold"
-        android:layout_marginTop="48dp"
-        android:textSize="16sp"/>
+        android:layout_height="200dp"
+        android:background="@drawable/circle_bg"
+        android:backgroundTint="#1AFFFFFF"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="-50dp"
+        android:layout_marginEnd="-50dp"/>
 
-</LinearLayout>
+    <View
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:background="@drawable/circle_bg"
+        android:backgroundTint="#1AFFFFFF"
+        android:layout_gravity="bottom|start"
+        android:layout_marginBottom="-30dp"
+        android:layout_marginStart="-30dp"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="32dp">
+
+        <TextView
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:text="🏛️"
+            android:textSize="60sp"
+            android:gravity="center"
+            android:background="@drawable/card_bg"
+            android:backgroundTint="#33FFFFFF"
+            android:layout_marginBottom="32dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="BAUST\nTender App"
+            android:textColor="@color/white"
+            android:textSize="36sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:lineSpacingExtra="4dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Smart Procurement System"
+            android:textColor="#CCFFFFFF"
+            android:textSize="16sp"
+            android:layout_marginTop="12dp"
+            android:gravity="center"/>
+
+        <Button
+            android:id="@+id/btnGetStarted"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="Get Started →"
+            android:textColor="@color/primary"
+            android:backgroundTint="@color/white"
+            android:textStyle="bold"
+            android:layout_marginTop="64dp"
+            android:textSize="18sp"
+            android:textAllCaps="false"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:layout_marginHorizontal="24dp"/>
+
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@drawable/card_bg"
+    android:layout_marginBottom="12dp">
+
+    <TextView
+        android:id="@+id/tvItemName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Item Name"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#1E293B"/>
+
+    <TextView
+        android:id="@+id/tvDescription"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Description"
+        android:textColor="#64748B"
+        android:layout_marginTop="4dp"/>
+
+    <Button
+        android:id="@+id/btnBidNow"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Bid Now"
+        android:layout_marginTop="8dp"
+        android:backgroundTint="#2563EB"/>
+</LinearLayout>

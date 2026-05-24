@@ -19,6 +19,7 @@ class RegisterActivity : AppCompatActivity() {
         auth = FirebaseAuth.getInstance()
         database = FirebaseDatabase.getInstance()
 
+        // UI Elements Initialization (এক্সএমএল অনুযায়ী)
         val spinnerRole = findViewById<Spinner>(R.id.spinnerRole)
         val spinnerUniversity = findViewById<Spinner>(R.id.spinnerUniversity)
         val btnRegister = findViewById<Button>(R.id.btnRegister)
@@ -27,12 +28,15 @@ class RegisterActivity : AppCompatActivity() {
         val etPassword = findViewById<EditText>(R.id.etPassword)
         val etConfirmPassword = findViewById<EditText>(R.id.etConfirmPassword)
 
+        // Set up Roles Spinner
         val roles = arrayOf("Requester", "Supplier")
         spinnerRole.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, roles)
 
+        // Set up Universities Spinner
         val universities = arrayOf("BAUST", "KUET", "DU", "BUET")
         spinnerUniversity.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, universities)
 
+        // Register Button Click Listener
         btnRegister.setOnClickListener {
             val name = etFullName.text.toString().trim()
             val email = etEmail.text.toString().trim()
@@ -41,7 +45,8 @@ class RegisterActivity : AppCompatActivity() {
             val selectedRole = spinnerRole.selectedItem.toString()
             val university = spinnerUniversity.selectedItem.toString()
 
-            if (name.isEmpty() || email.isEmpty() || pass.isEmpty()) {
+            // ভ্যালিডেশন চেক (ভেরিফিকেশন কোড ছাড়া)
+            if (name.isEmpty() || email.isEmpty() || pass.isEmpty() || confirmPass.isEmpty()) {
                 Toast.makeText(this, "❌ Please fill all fields", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
@@ -51,12 +56,18 @@ class RegisterActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
+            if (pass.length < 6) {
+                Toast.makeText(this, "❌ Password must be at least 6 characters!", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
             // Firebase Registration
             auth.createUserWithEmailAndPassword(email, pass)
                 .addOnCompleteListener { task ->
                     if (task.isSuccessful) {
                         val userId = auth.currentUser?.uid
                         val userMap = mapOf(
+                            "uid" to userId,
                             "name" to name,
                             "email" to email,
                             "role" to selectedRole,
@@ -66,8 +77,7 @@ class RegisterActivity : AppCompatActivity() {
                         if (userId != null) {
                             database.getReference("Users").child(userId).setValue(userMap)
                                 .addOnSuccessListener {
-                                    Toast.makeText(this, "✅ Registered as $selectedRole!", Toast.LENGTH_SHORT).show()
-                                    startActivity(Intent(this, LoginActivity::class.java))
+                                    Toast.makeText(this, "✅ Registration Successful! Please login.", Toast.LENGTH_LONG).show()
                                     finish()
                                 }
                                 .addOnFailureListener {
@@ -80,6 +90,7 @@ class RegisterActivity : AppCompatActivity() {
                 }
         }
 
+        // Login টেক্সট ক্লিকের লজিক (যা আগের পেজে ফিরিয়ে নিয়ে যাবে)
         findViewById<TextView>(R.id.tvLogin).setOnClickListener { finish() }
     }
 }

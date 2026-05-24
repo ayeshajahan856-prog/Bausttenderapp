@@ -2,30 +2,56 @@ package com.example.bausttenderapp.ui.admin
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.LinearLayout
-import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.bausttenderapp.R
+import com.example.bausttenderapp.ui.features.NotificationActivity
+import com.example.bausttenderapp.ui.features.MarketplaceActivity
+import com.example.bausttenderapp.ui.features.ReturnRepairActivity
 
 class AdminDashboardActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_admin_dashboard)
 
-        val comingSoon = { Toast.makeText(this, "Module coming in Final Phase", Toast.LENGTH_SHORT).show() }
-
-        // Primary demo feature
         findViewById<LinearLayout>(R.id.btnApprovals).setOnClickListener {
             startActivity(Intent(this, ApproveRequestActivity::class.java))
         }
 
-        // Others just show Toast
-        findViewById<LinearLayout>(R.id.btnPublish).setOnClickListener { comingSoon() }
-        findViewById<LinearLayout>(R.id.btnFraud).setOnClickListener { comingSoon() }
-        findViewById<LinearLayout>(R.id.btnSellItems).setOnClickListener { comingSoon() }
-        findViewById<LinearLayout>(R.id.btnReturns).setOnClickListener { comingSoon() }
-        findViewById<LinearLayout>(R.id.btnSuppliers).setOnClickListener { comingSoon() }
-        findViewById<TextView>(R.id.btnNotification).setOnClickListener { comingSoon() }
+        findViewById<LinearLayout>(R.id.btnPublish).setOnClickListener {
+            startActivity(Intent(this, PublishTenderActivity::class.java))
+        }
+
+        findViewById<LinearLayout>(R.id.btnFraud).setOnClickListener {
+            startActivity(Intent(this, FraudDetectionActivity::class.java))
+        }
+
+        findViewById<LinearLayout>(R.id.btnSellItems).setOnClickListener {
+            startActivity(Intent(this, MarketplaceActivity::class.java))
+        }
+
+        findViewById<LinearLayout>(R.id.btnReturns).setOnClickListener {
+            val intent = Intent(this, ReturnRepairActivity::class.java)
+            intent.putExtra("type", "return")
+            startActivity(intent)
+        }
+
+        findViewById<LinearLayout>(R.id.btnSuppliers).setOnClickListener {
+            startActivity(Intent(this, SelectSupplierActivity::class.java))
+        }
+
+        findViewById<View>(R.id.btnNotification).setOnClickListener {
+            startActivity(Intent(this, NotificationActivity::class.java))
+        }
+
+        findViewById<View>(R.id.btnBack).setOnClickListener {
+            onBackPressed()
+        }
+    }
+
+    override fun onBackPressed() {
+        startActivity(Intent(this, com.example.bausttenderapp.ui.auth.LoginActivity::class.java))
+        finish()
     }
 }

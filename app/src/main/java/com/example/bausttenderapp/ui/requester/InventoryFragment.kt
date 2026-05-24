@@ -1,13 +1,15 @@
 package com.example.bausttenderapp.ui.requester
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.TextView
-import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.example.bausttenderapp.R
+import com.example.bausttenderapp.ui.features.ReturnRepairActivity
 
 class InventoryFragment : Fragment() {
 
@@ -19,11 +21,16 @@ class InventoryFragment : Fragment() {
 
         view.findViewById<TextView>(R.id.btnBack).visibility = View.GONE
 
-        val comingSoon = { Toast.makeText(requireContext(), "Coming soon", Toast.LENGTH_SHORT).show() }
+        val openReturnRepair = { type: String ->
+            val intent = Intent(requireContext(), ReturnRepairActivity::class.java)
+            intent.putExtra("type", type)
+            startActivity(intent)
+        }
 
-        // Simplify click listeners for demo
-        view.findViewById<android.view.View>(R.id.btnRepair1)?.setOnClickListener { comingSoon() }
-        view.findViewById<android.view.View>(R.id.btnReturn1)?.setOnClickListener { comingSoon() }
+        view.findViewById<Button>(R.id.btnRepair1)?.setOnClickListener { openReturnRepair("repair") }
+        view.findViewById<Button>(R.id.btnReturn1)?.setOnClickListener { openReturnRepair("return") }
+        view.findViewById<Button>(R.id.btnRepair2)?.setOnClickListener { openReturnRepair("repair") }
+        view.findViewById<Button>(R.id.btnReturn2)?.setOnClickListener { openReturnRepair("return") }
 
         return view
     }

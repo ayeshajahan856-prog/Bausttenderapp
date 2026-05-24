@@ -7,9 +7,10 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
-import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.example.bausttenderapp.R
+import com.example.bausttenderapp.ui.features.NotificationActivity
+import com.example.bausttenderapp.ui.features.ReturnRepairActivity
 
 class HomeFragment : Fragment() {
 
@@ -19,27 +20,23 @@ class HomeFragment : Fragment() {
     ): View? {
         val view = inflater.inflate(R.layout.fragment_home, container, false)
 
-        val comingSoon = { Toast.makeText(requireContext(), "Feature coming soon", Toast.LENGTH_SHORT).show() }
-
         // Notification
-        view.findViewById<TextView>(R.id.btnNotification).setOnClickListener { comingSoon() }
+        view.findViewById<View>(R.id.btnNotification)?.setOnClickListener {
+            startActivity(Intent(requireContext(), NotificationActivity::class.java))
+        }
 
-        // Functional for demo
-        view.findViewById<LinearLayout>(R.id.btnNewRequest).setOnClickListener {
+        // Quick Actions
+        view.findViewById<View>(R.id.btnNewRequest)?.setOnClickListener {
             startActivity(Intent(requireContext(), SubmitRequestActivity::class.java))
         }
 
-        view.findViewById<LinearLayout>(R.id.btnMyRequests).setOnClickListener {
-            (activity as? RequesterDashboardActivity)?.switchToTab(R.id.nav_requests)
+        view.findViewById<View>(R.id.btnMyRequests)?.setOnClickListener {
+            startActivity(Intent(requireContext(), MyRequestsActivity::class.java))
         }
 
-        view.findViewById<LinearLayout>(R.id.btnInventory).setOnClickListener {
-            (activity as? RequesterDashboardActivity)?.switchToTab(R.id.nav_inventory)
+        view.findViewById<View>(R.id.btnInventory)?.setOnClickListener {
+            startActivity(Intent(requireContext(), InventoryActivity::class.java))
         }
-
-        // Bypassed for now
-        view.findViewById<LinearLayout>(R.id.btnReturn).setOnClickListener { comingSoon() }
-        view.findViewById<LinearLayout>(R.id.btnRepair).setOnClickListener { comingSoon() }
 
         return view
     }

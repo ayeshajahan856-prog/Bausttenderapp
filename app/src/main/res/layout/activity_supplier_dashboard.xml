@@ -1,96 +1,156 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F1F5F9">
+    android:background="@color/background">
 
     <!-- Top Bar -->
-    <LinearLayout
+    <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:background="#FFFFFF"
-        android:gravity="center_vertical"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:orientation="horizontal">
+        android:layout_height="wrap_content"
+        android:padding="20dp">
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:orientation="vertical">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Supplier Hub"
-                android:textSize="18sp"
+                android:textSize="22sp"
                 android:textStyle="bold"
-                android:textColor="#0F172A"/>
+                android:textColor="@color/text_dark"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="TechZone BD"
-                android:textSize="12sp"
-                android:textColor="#64748B"/>
+                android:textSize="14sp"
+                android:textColor="@color/text_muted"/>
         </LinearLayout>
 
-        <TextView
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:text="🔔"
-            android:textSize="18sp"
-            android:gravity="center"
-            android:background="@drawable/icon_bg_blue"/>
+        <FrameLayout
+            android:id="@+id/btnNotification"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:clickable="true"
+            android:focusable="true">
 
-    </LinearLayout>
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:padding="10dp"
+                android:src="@android:drawable/ic_popup_reminder"
+                android:background="@drawable/card_bg"
+                android:backgroundTint="#FFF7ED"
+                app:tint="@color/warning"/>
+
+            <TextView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:text="3"
+                android:textSize="10sp"
+                android:textColor="@color/white"
+                android:gravity="center"
+                android:background="@drawable/circle_bg"
+                android:backgroundTint="@color/danger"
+                android:layout_gravity="top|end"/>
+        </FrameLayout>
+    </RelativeLayout>
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:padding="16dp">
+        android:layout_height="match_parent">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="20dp">
 
-            <!-- Stat Cards -->
+            <!-- Stats -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginBottom="16dp">
+                android:weightSum="2"
+                android:layout_marginBottom="24dp">
 
                 <LinearLayout
                     android:layout_width="0dp"
-                    android:layout_height="90dp"
+                    android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:orientation="vertical"
+                    android:padding="20dp"
                     android:background="@drawable/card_bg"
-                    android:padding="12dp"
                     android:layout_marginEnd="8dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="6" android:textSize="28sp" android:textStyle="bold" android:textColor="#0F172A"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Open Tenders" android:textSize="11sp" android:textColor="#64748B"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="New" android:textSize="9sp" android:textColor="#1E40AF" android:background="#DBEAFE" android:paddingStart="6dp" android:paddingEnd="6dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:layout_marginTop="4dp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="6"
+                        android:textSize="32sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/text_dark"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Open Tenders"
+                        android:textSize="12sp"
+                        android:textColor="@color/text_muted"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="New"
+                        android:textSize="10sp"
+                        android:textColor="@color/primary"
+                        android:background="@drawable/bg_status_approved"
+                        android:backgroundTint="#EFF6FF"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="2dp"
+                        android:layout_marginTop="8dp"/>
                 </LinearLayout>
 
                 <LinearLayout
                     android:layout_width="0dp"
-                    android:layout_height="90dp"
+                    android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:orientation="vertical"
+                    android:padding="20dp"
                     android:background="@drawable/card_bg"
-                    android:padding="12dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="3" android:textSize="28sp" android:textStyle="bold" android:textColor="#0F172A"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Active Bids" android:textSize="11sp" android:textColor="#64748B"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ongoing" android:textSize="9sp" android:textColor="#92400E" android:background="#FEF3C7" android:paddingStart="6dp" android:paddingEnd="6dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:layout_marginTop="4dp"/>
-                </LinearLayout>
+                    android:layout_marginStart="8dp">
 
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="3"
+                        android:textSize="32sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/text_dark"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Active Bids"
+                        android:textSize="12sp"
+                        android:textColor="@color/text_muted"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Ongoing"
+                        android:textSize="10sp"
+                        android:textColor="@color/warning"
+                        android:background="@drawable/bg_status_pending"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="2dp"
+                        android:layout_marginTop="8dp"/>
+                </LinearLayout>
             </LinearLayout>
 
             <!-- Actions -->
@@ -98,66 +158,118 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginBottom="16dp">
+                android:layout_marginBottom="24dp">
 
-                <LinearLayout android:id="@+id/btnTenders" android:layout_width="0dp" android:layout_height="80dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:background="@drawable/card_bg" android:layout_marginEnd="8dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📢" android:textSize="24sp"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tenders" android:textSize="10sp" android:textColor="#334155" android:textStyle="bold" android:layout_marginTop="4dp"/>
+                <LinearLayout
+                    android:id="@+id/btnTenders"
+                    android:layout_width="0dp"
+                    android:layout_height="110dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:background="@drawable/card_bg"
+                    android:layout_marginEnd="8dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📢" android:textSize="32sp" android:layout_marginBottom="8dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tenders" android:textSize="13sp" android:textStyle="bold" android:textColor="@color/text_dark"/>
                 </LinearLayout>
 
-                <LinearLayout android:id="@+id/btnMyBids" android:layout_width="0dp" android:layout_height="80dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:background="@drawable/card_bg" android:layout_marginEnd="8dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="💰" android:textSize="24sp"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="My Bids" android:textSize="10sp" android:textColor="#334155" android:textStyle="bold" android:layout_marginTop="4dp"/>
+                <LinearLayout
+                    android:id="@+id/btnMyBids"
+                    android:layout_width="0dp"
+                    android:layout_height="110dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:background="@drawable/card_bg"
+                    android:layout_marginHorizontal="4dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="💰" android:textSize="32sp" android:layout_marginBottom="8dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="My Bids" android:textSize="13sp"  android:textStyle="bold" android:textColor="@color/text_dark"/>
                 </LinearLayout>
 
-                <LinearLayout android:id="@+id/btnRepairs" android:layout_width="0dp" android:layout_height="80dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:background="@drawable/card_bg">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🔧" android:textSize="24sp"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Repairs" android:textSize="10sp" android:textColor="#334155" android:textStyle="bold" android:layout_marginTop="4dp"/>
+                <LinearLayout
+                    android:id="@+id/btnRepairs"
+                    android:layout_width="0dp"
+                    android:layout_height="110dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:background="@drawable/card_bg"
+                    android:layout_marginStart="8dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🔧" android:textSize="32sp" android:layout_marginBottom="8dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Repairs" android:textSize="13sp"  android:textStyle="bold" android:textColor="@color/text_dark"/>
                 </LinearLayout>
-
             </LinearLayout>
 
-            <!-- Open Tenders -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Open Tenders"
-                android:textSize="14sp"
+                android:textSize="18sp"
                 android:textStyle="bold"
-                android:textColor="#0F172A"
-                android:layout_marginBottom="10dp"/>
+                android:textColor="@color/text_dark"
+                android:layout_marginBottom="16dp"/>
 
+            <!-- Tender Item 1 -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="16dp"
                 android:background="@drawable/card_bg"
                 android:gravity="center_vertical"
-                android:paddingStart="12dp"
-                android:paddingEnd="12dp"
-                android:layout_marginBottom="8dp">
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Laptop Dell x2" android:textSize="13sp" android:textStyle="bold" android:textColor="#0F172A"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Deadline: Apr 10" android:textSize="10sp" android:textColor="#94A3B8"/>
+                android:layout_marginBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Laptop Dell x2" android:textSize="16sp" android:textStyle="bold" android:textColor="@color/text_dark"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Deadline: Apr 10" android:textSize="12sp" android:textColor="@color/text_muted"/>
                 </LinearLayout>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Bid Now" android:textSize="10sp" android:textColor="#1E40AF" android:background="#DBEAFE" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="3dp" android:paddingBottom="3dp"/>
+
+                <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:text="Bid Now"
+                    android:textSize="12sp"
+                    android:textAllCaps="false"
+                    android:paddingHorizontal="16dp"/>
             </LinearLayout>
 
+            <!-- Tender Item 2 -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="16dp"
                 android:background="@drawable/card_bg"
                 android:gravity="center_vertical"
-                android:paddingStart="12dp"
-                android:paddingEnd="12dp"
-                android:layout_marginBottom="8dp">
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Projector Epson x1" android:textSize="13sp" android:textStyle="bold" android:textColor="#0F172A"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Deadline: Apr 5" android:textSize="10sp" android:textColor="#94A3B8"/>
+                android:layout_marginBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Projector Epson x1" android:textSize="16sp" android:textStyle="bold" android:textColor="@color/text_dark"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Deadline: Apr 5" android:textSize="12sp" android:textColor="@color/text_muted"/>
                 </LinearLayout>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Bid Now" android:textSize="10sp" android:textColor="#1E40AF" android:background="#DBEAFE" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="3dp" android:paddingBottom="3dp"/>
+
+                <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:text="Bid Now"
+                    android:textSize="12sp"
+                    android:textAllCaps="false"
+                    android:paddingHorizontal="16dp"/>
             </LinearLayout>
 
         </LinearLayout>
     </ScrollView>
-
 </LinearLayout>

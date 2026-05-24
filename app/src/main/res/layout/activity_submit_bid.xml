@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F8FAFC">
+    android:background="#F1F5F9">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -24,145 +24,82 @@
             android:gravity="center"
             android:textColor="#0F172A"
             android:background="@drawable/card_bg"
-            android:layout_marginEnd="12dp"/>
+            android:layout_marginEnd="12dp"
+            android:clickable="true"
+            android:focusable="true"/>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Submit Bid"
+            android:text="Submit Your Bid"
             android:textSize="18sp"
             android:textStyle="bold"
             android:textColor="#0F172A"/>
 
     </LinearLayout>
 
-    <ScrollView
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:padding="16dp">
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
 
-        <LinearLayout
+        <TextView
+            android:id="@+id/tvTenderTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:text="Bidding for: Item Name"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#334155"
+            android:layout_marginBottom="24dp"/>
 
-            <!-- Tender Info -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/card_selected_bg"
-                android:orientation="vertical"
-                android:padding="14dp"
-                android:layout_marginBottom="16dp">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Your Price (BDT)"
+            android:textSize="14sp"
+            android:textColor="#64748B"
+            android:layout_marginBottom="8dp"/>
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Tender #T-045"
-                    android:textSize="13sp"
-                    android:textStyle="bold"
-                    android:textColor="#2563EB"/>
+        <EditText
+            android:id="@+id/etPrice"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/upload_bg"
+            android:hint="e.g. 50000"
+            android:inputType="number"
+            android:paddingStart="16dp"
+            android:layout_marginBottom="20dp"/>
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Laptop Dell XPS · Qty: 2"
-                    android:textSize="15sp"
-                    android:textStyle="bold"
-                    android:textColor="#0F172A"
-                    android:layout_marginTop="4dp"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Additional Message"
+            android:textSize="14sp"
+            android:textColor="#64748B"
+            android:layout_marginBottom="8dp"/>
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="📅 Deadline: April 10, 2025"
-                    android:textSize="12sp"
-                    android:textColor="#64748B"
-                    android:layout_marginTop="4dp"/>
+        <EditText
+            android:id="@+id/etMessage"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:background="@drawable/upload_bg"
+            android:hint="Details about delivery, warranty, etc."
+            android:gravity="top"
+            android:padding="16dp"
+            android:layout_marginBottom="32dp"/>
 
-            </LinearLayout>
+        <Button
+            android:id="@+id/btnSubmitBid"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="Submit Bid"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:backgroundTint="#2563EB"
+            android:textColor="#FFFFFF"/>
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:background="@drawable/card_bg"
-                android:padding="16dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Your Bid Price (৳)"
-                    android:textSize="13sp"
-                    android:textStyle="bold"
-                    android:textColor="#475569"
-                    android:layout_marginBottom="6dp"/>
-
-                <EditText
-                    android:id="@+id/etBidPrice"
-                    android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:hint="e.g. 140000"
-                    android:padding="14dp"
-                    android:background="@drawable/input_bg"
-                    android:textSize="14sp"
-                    android:inputType="number"
-                    android:layout_marginBottom="16dp"/>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Delivery Time (Days)"
-                    android:textSize="13sp"
-                    android:textStyle="bold"
-                    android:textColor="#475569"
-                    android:layout_marginBottom="6dp"/>
-
-                <EditText
-                    android:id="@+id/etDeliveryDays"
-                    android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:hint="e.g. 5"
-                    android:padding="14dp"
-                    android:background="@drawable/input_bg"
-                    android:textSize="14sp"
-                    android:inputType="number"
-                    android:layout_marginBottom="16dp"/>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Additional Notes"
-                    android:textSize="13sp"
-                    android:textStyle="bold"
-                    android:textColor="#475569"
-                    android:layout_marginBottom="6dp"/>
-
-                <EditText
-                    android:id="@+id/etNotes"
-                    android:layout_width="match_parent"
-                    android:layout_height="100dp"
-                    android:hint="Any additional information..."
-                    android:padding="14dp"
-                    android:background="@drawable/input_bg"
-                    android:textSize="14sp"
-                    android:inputType="textMultiLine"
-                    android:gravity="top"
-                    android:layout_marginBottom="20dp"/>
-
-                <Button
-                    android:id="@+id/btnSubmitBid"
-                    android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:text="💰 Submit Bid"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:textColor="#FFFFFF"
-                    android:backgroundTint="#2563EB"/>
-
-            </LinearLayout>
-
-        </LinearLayout>
-    </ScrollView>
+    </LinearLayout>
 
 </LinearLayout>

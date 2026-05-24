@@ -2,24 +2,33 @@ package com.example.bausttenderapp.ui.supplier
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.LinearLayout
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.bausttenderapp.R
+import com.example.bausttenderapp.ui.features.MarketplaceActivity
+import com.example.bausttenderapp.ui.features.NotificationActivity
+import com.example.bausttenderapp.ui.features.ReturnRepairActivity
 
 class SupplierDashboardActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_supplier_dashboard)
 
-        val comingSoon = { Toast.makeText(this, "Module coming in Final Phase", Toast.LENGTH_SHORT).show() }
-
-        // Primary demo feature
-        findViewById<LinearLayout>(R.id.btnTenders).setOnClickListener {
-            startActivity(Intent(this, SubmitBidActivity::class.java))
+        // Notification
+        findViewById<View>(R.id.btnNotification).setOnClickListener {
+            startActivity(Intent(this, NotificationActivity::class.java))
         }
 
-        findViewById<LinearLayout>(R.id.btnMyBids).setOnClickListener { comingSoon() }
-        findViewById<LinearLayout>(R.id.btnRepairs).setOnClickListener { comingSoon() }
+        // Action Buttons
+        findViewById<LinearLayout>(R.id.btnTenders).setOnClickListener {
+            startActivity(Intent(this, MarketplaceActivity::class.java))
+        }
+        findViewById<LinearLayout>(R.id.btnMyBids).setOnClickListener {
+            startActivity(Intent(this, MyBidsActivity::class.java))
+        }
+        findViewById<LinearLayout>(R.id.btnRepairs).setOnClickListener {
+            startActivity(Intent(this, ReturnRepairActivity::class.java))
+        }
     }
 }

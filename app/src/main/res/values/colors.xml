@@ -9,4 +9,17 @@
     <color name="warning">#F59E0B</color>
     <color name="text_dark">#0F172A</color>
     <color name="text_muted">#64748B</color>
+
+    <color name="pending_bg">#FEF3C7</color>
+    <color name="pending_text">#D97706</color>
+    <color name="approved_bg">#DCFCE7</color>
+    <color name="approved_text">#166534</color>
+    <color name="rejected_bg">#FEE2E2</color>
+    <color name="rejected_text">#991B1B</color>
+
+    <color name="card_bg">#FFFFFF</color>
+    <color name="input_bg">#F1F5F9</color>
+
+    <color name="dark_bg">#0F172A</color>
+    <color name="dark_card">#1E293B</color>
 </resources>
